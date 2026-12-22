@@ -1,11 +1,11 @@
 # Jenkins-Project
 
-A Jenkins pipeline on Windows that compiles and runs a small Java program every time code is pushed to GitHub.
+A Jenkins pipeline that compiles and runs a small Java program every time code is pushed to GitHub.
 
 ## Files
 
 - `HelloWorld.java`: prints `Hello, World!`
-- `Jenkinsfile`: the pipeline. `githubPush()` starts it on a push. The stages are **Compile** (`javac HelloWorld.java`) and **Run** (`java HelloWorld`). They use `bat`, so the Jenkins computer must run Windows.
+- `Jenkinsfile`: the pipeline. `githubPush()` starts it on a push. The stages are **Compile** (`javac HelloWorld.java`) and **Run** (`java HelloWorld`). The commands run with `bat` on Windows and with `sh` on Linux and macOS.
 - `.gitignore`: keeps compiled `.class` files out of Git
 
 ## Set up Jenkins
