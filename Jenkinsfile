@@ -1,3 +1,12 @@
+// Windows uses "bat", Linux and macOS use "sh".
+def run(String command) {
+    if (isUnix()) {
+        sh command
+    } else {
+        bat command
+    }
+}
+
 pipeline {
     agent any
     triggers {
@@ -7,13 +16,13 @@ pipeline {
         stage('Compile') {
             steps {
                 echo 'Compiling...'
-                bat 'javac HelloWorld.java'
+                run 'javac HelloWorld.java'
             }
         }
         stage('Run') {
             steps {
                 echo 'Running...'
-                bat 'java HelloWorld'
+                run 'java HelloWorld'
             }
         }
     }
