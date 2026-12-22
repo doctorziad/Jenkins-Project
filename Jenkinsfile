@@ -1,5 +1,5 @@
 // Windows uses "bat", Linux and macOS use "sh".
-def run(String command) {
+def runCommand(String command) {
     if (isUnix()) {
         sh command
     } else {
@@ -16,13 +16,13 @@ pipeline {
         stage('Compile') {
             steps {
                 echo 'Compiling...'
-                run 'javac HelloWorld.java'
+                runCommand 'javac HelloWorld.java'
             }
         }
         stage('Run') {
             steps {
                 echo 'Running...'
-                run 'java HelloWorld'
+                runCommand 'java HelloWorld'
             }
         }
     }
