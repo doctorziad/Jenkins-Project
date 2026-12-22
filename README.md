@@ -6,6 +6,7 @@ A Jenkins pipeline that compiles and runs a small Java program every time code i
 
 - `HelloWorld.java`: prints `Hello, World!`
 - `Jenkinsfile`: the pipeline. `githubPush()` starts it on a push. The stages are **Compile** (`javac HelloWorld.java`) and **Run** (`java HelloWorld`). The commands run with `bat` on Windows and with `sh` on Linux and macOS.
+- `evidence/build-3-github-push.txt`: console log of a build started by a GitHub push
 - `.gitignore`: keeps compiled `.class` files out of Git
 
 ## Set up Jenkins
@@ -34,6 +35,12 @@ In this repository: Settings > Webhooks > Add webhook.
 | Events | Just the push event |
 
 Push a commit. The new build in Jenkins must say **Started by GitHub push**. Close the tunnel after the test.
+
+## Result
+
+Build #3 says "Started by GitHub push by doctorziad". It ran both stages on commit `c6e9991` and finished with `SUCCESS`.
+
+It ran on 23 December 2026 on Jenkins 2.580.3 in Docker, on a friend's Mac, with a cloudflared tunnel and a webhook that were removed after the test. Build #1 failed because a helper in the `Jenkinsfile` was named `run`, which clashes with a Jenkins step; it was renamed.
 
 ## Run without Jenkins
 

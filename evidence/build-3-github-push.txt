@@ -1,0 +1,67 @@
+Started by GitHub push by doctorziad
+Checking out git https://github.com/doctorziad/Jenkins-Project.git into /var/jenkins_home/workspace/Jenkins-Project@script/09674c26351d6bd1f63a4b9f4d71b18c7501dd437b71b04b982b9012b3d986b0 to read Jenkinsfile
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/Jenkins-Project@script/09674c26351d6bd1f63a4b9f4d71b18c7501dd437b71b04b982b9012b3d986b0/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/doctorziad/Jenkins-Project.git # timeout=10
+Fetching upstream changes from https://github.com/doctorziad/Jenkins-Project.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/doctorziad/Jenkins-Project.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision c6e999169bfb0d84777813b284b79978165cf4f0 (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f c6e999169bfb0d84777813b284b79978165cf4f0 # timeout=10
+Commit message: "docs: the pipeline runs on Windows, Linux and macOS"
+ > git rev-list --no-walk 5c742dcf4b3cf988d0cbf78edd5bf08d7a3afda1 # timeout=10
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/Jenkins-Project
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/Jenkins-Project/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/doctorziad/Jenkins-Project.git # timeout=10
+Fetching upstream changes from https://github.com/doctorziad/Jenkins-Project.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/doctorziad/Jenkins-Project.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision c6e999169bfb0d84777813b284b79978165cf4f0 (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f c6e999169bfb0d84777813b284b79978165cf4f0 # timeout=10
+Commit message: "docs: the pipeline runs on Windows, Linux and macOS"
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Compile)
+[Pipeline] echo
+Compiling...
+[Pipeline] isUnix
+[Pipeline] sh
++ javac HelloWorld.java
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Run)
+[Pipeline] echo
+Running...
+[Pipeline] isUnix
+[Pipeline] sh
++ java HelloWorld
+Hello, World!
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
